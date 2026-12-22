@@ -1,14 +1,17 @@
 class Solution:
     def rob(self, nums: list[int]) -> int:
-        if len(nums) == 1:
-            return nums[0]
-        if len(nums) == 2:
-            return max(nums[0],nums[1])
+        n = len(nums)
+        dp = [-1]*(n+1)
+        return self.solve(0,nums,dp)
+    
+    def solve(self,i,nums,dp):
+        if i>= len(nums):
+            return 0
+        if dp[i] != -1:
+            return dp[i]
+        else:
+            rob_curr = nums[i] + self.solve(i+2,nums,dp)
+            skip_curr = self.solve(i+1,nums,dp)
+            dp[i] = max(rob_curr,skip_curr)
+            return dp[i]
         
-        prev2 = nums[0]
-        prev1 = max(nums[0],nums[1])
-        for i in range(2,len(nums)):
-            curr = max(nums[i] + prev2, prev1)
-            prev2 = prev1
-            prev1 = curr
-        return prev1
