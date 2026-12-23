@@ -5,26 +5,18 @@ class Solution:
 
         dp = []
         for _ in range(m):
-            dp.append([-1]*n)
+            dp.append([0]*n)
         
-        return self.dfs(0,0,grid,m,n,dp)
-
-    def dfs(self,r,c,grid,m,n,dp):
-        if r == m-1 and c == n-1:
-            return grid[r][c]
+        dp[0][0] = grid[0][0]
+        for r in range(1,m):
+            dp[r][0] = grid[r][0] + dp[r-1][0]
+        for c in range(1,n):
+            dp[0][c] = grid[0][c] + dp[0][c-1]
         
-        if dp[r][c] != -1:
-            return dp[r][c]
+        for r in range(1,m):
+            for c in range(1,n):
+                dp[r][c] = grid[r][c] + min(dp[r-1][c], dp[r][c-1])
         
-        min_sum = float("inf")
-        for dr,dc in [(1,0),(0,1)]:
-            nr,nc = r+dr, c+dc
-            if 0<=nr<m and 0<=nc<n:
-                min_sum = min(min_sum, self.dfs(nr,nc,grid,m,n,dp))
+        return dp[m-1][n-1]
         
-        dp[r][c] = grid[r][c] + min_sum
-        return dp[r][c]
-
-        
-
         
